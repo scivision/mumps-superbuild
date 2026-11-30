@@ -28,7 +28,6 @@ int main(int argc, char ** argv)
    ilp64 versions may still require standard int for C interface. */
 /* MUMPS_INT myid, ierr; */
   int myid, ierr;
-  int error = 0;
 
   ierr = MPI_Init(&argc, &argv);
   if (ierr != 0) {

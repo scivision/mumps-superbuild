@@ -104,10 +104,6 @@ set(MUMPS_Fortran_MODULE_DIRECTORY ${MUMPS_BINARY_DIR}/include)
 # --- Checks and workarounds
 
 if(CMAKE_Fortran_COMPILER_ID STREQUAL "LLVMFlang")
-  if(CMAKE_GENERATOR MATCHES "Ninja" AND NOT DEFINED MUMPS_Ninja_preprocess_workaround)
-    set(MUMPS_Ninja_preprocess_workaround true)
-  endif()
-
   if(MUMPS_UPSTREAM_VERSION VERSION_LESS 5.9.1 AND NOT MUMPS_openmp)
     message(STATUS "Implementing dummy OpenMP to workaround MUMPS source files that use omp_lib but don't guard it with !$ sentinel")
     # OBJECT builds omp_lib.mod, but INTERFACE does not.
@@ -119,8 +115,12 @@ if(CMAKE_Fortran_COMPILER_ID STREQUAL "LLVMFlang")
     target_include_directories(mumps_dummy_openmp INTERFACE ${MUMPS_Fortran_MODULE_DIRECTORY})
   endif()
 endif()
-if(MUMPS_Ninja_preprocess_workaround)
-  message(STATUS "MUMPS: enabled workaround for LLVM Flang with Ninja generator")
+
+if(CMAKE_Fortran_COMPILER_ID MATCHES "LLVMFlang|NVHPC" AND
+   CMAKE_GENERATOR MATCHES "Ninja" AND
+   NOT DEFINED MUMPS_Ninja_preprocess_workaround
+  )
+  set(MUMPS_Ninja_preprocess_workaround true)
 endif()
 
 
