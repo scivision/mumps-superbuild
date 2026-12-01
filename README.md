@@ -14,7 +14,9 @@ Once MUMPS has been built / packaged, a consuming project doesn't have to have a
 This repository provides a CMake superbuild project using CMake's built-in
 [FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html)
 module for MUMPS and optional MUMPS dependencies including ScaLAPACK, ParMETIS / METIS, and/or PTScotch / Scotch.
-This CMake superbuild downloads the unmodified source tarfile from mumps-solver.org and builds.
+This CMake superbuild downloads the unmodified source tarfile from mumps-solver.org
+[(GDPR notice)](https://mumps-solver.org/gdpr/gdpr_down.php)
+and builds - optionally, the user can provide their own source tarfile or directory (see "MUMPS offline source examples" below).
 Broad compiler support is provided, including GCC, LLVM Clang/Flang, Intel oneAPI, Visual Studio, NVHPC, AOCC, Cray, and CUDA.
 
 Optional support for CUDA GPA and xKBLAS GPU-accelerated BLAS is
