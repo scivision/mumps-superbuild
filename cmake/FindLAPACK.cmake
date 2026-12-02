@@ -386,7 +386,8 @@ endfunction()
 function(lapack_accelerate)
 
 if(NOT APPLE)
-  message(FATAL_ERROR "LAPACK_VENDOR=Accelerate is only available on macOS")
+  message(WARNING "LAPACK_VENDOR=Accelerate is only available on macOS")
+  return()
 endif()
 
 # There is no threading option to select here. Accelerate's BLAS threading is a runtime setting
@@ -395,16 +396,21 @@ endif()
 # Accelerate. See Readme_LAPACK.md, which also notes that BLASSetThreading is thread-local.
 
 if(INT64 IN_LIST LAPACK_FIND_COMPONENTS)
-  message(FATAL_ERROR "Accelerate does not expose an ILP64 Fortran ABI. See Readme_LAPACK.md")
+  message(WARNING "Accelerate does not expose an ILP64 Fortran ABI. See Readme_LAPACK.md")
+  return()
 endif()
 
-find_library(LAPACK_LIBRARY
+set(CMAKE_FIND_FRAMEWORK ONLY)
+
+find_library(LAPACK_LIBRARY_Accelerate
 NAMES Accelerate
 DOC "Apple Accelerate framework (BLAS + LAPACK)"
 )
 
-if(LAPACK_LIBRARY)
+if(LAPACK_LIBRARY_Accelerate)
   set(LAPACK_Accelerate_FOUND true PARENT_SCOPE)
+  set(LAPACK_LIBRARY "$<LINK_LIBRARY:FRAMEWORK,Accelerate>")
+  set(LAPACK_LIBRARY ${LAPACK_LIBRARY} PARENT_SCOPE)
   set(LAPACK_LIBRARIES ${LAPACK_LIBRARY} PARENT_SCOPE)
 endif()
 
@@ -610,7 +616,7 @@ if(STATIC IN_LIST LAPACK_FIND_COMPONENTS)
 endif()
 
 if(LAPACK_LIBRARY AND LAPACK_DETERMINE_LIBRARY_VERSION AND NOT DEFINED LAPACK_VERSION)
-  set(_lapack_vers_src
+  set(_lapack_version_src
 [=[PROGRAM lpv
 implicit none
 integer :: major, minor, patch
@@ -619,15 +625,15 @@ print '(i0,".",i0,".",i0)', major,minor,patch
 end program
 ]=])
   message(CHECK_START "Determining LAPACK library version")
-  try_run(_lapack_run_ver _lapack_build_ver
-    SOURCE_FROM_VAR main.f90 _lapack_vers_src
+  try_run(_lapack_version_run _lapack_version_build
+    SOURCE_FROM_VAR main.f90 _lapack_version_src
     RUN_OUTPUT_STDOUT_VARIABLE _lapack_version
     LINK_LIBRARIES ${LAPACK_LIBRARY} ${_lapack_link_extra}
   )
-  if(_lapack_run_ver EQUAL 0 AND _lapack_build_ver)
+  if(_lapack_version_run EQUAL 0 AND _lapack_version_build)
     string(STRIP "${_lapack_version}" _lapack_version)
     message(CHECK_PASS "${_lapack_version}")
-    set(LAPACK_VERSION ${_lapack_version} CACHE STRING "Version of the LAPACK library")
+    set(LAPACK_VERSION ${_lapack_version} CACHE STRING "LAPACK library API version")
   else()
     message(CHECK_FAIL "failed")
   endif()
