@@ -624,12 +624,21 @@ call ilaver( major,minor, patch )
 print '(i0,".",i0,".",i0)', major,minor,patch
 end program
 ]=])
-  message(CHECK_START "Determining LAPACK library version")
+  if(LAPACK_MKL_FOUND)
+    # can't use the $<LINK_ONLY:MKL::MKL> generator expression, because try_run/try_compile see it as opaque
+    set(_lapack_version_libs MKL::MKL)
+  else()
+    set(_lapack_version_libs ${LAPACK_LIBRARY} ${_lapack_link_extra})
+  endif()
+
+  message(CHECK_START "Determining LAPACK library version ${_lapack_version_libs}")
+
   try_run(_lapack_version_run _lapack_version_build
     SOURCE_FROM_VAR main.f90 _lapack_version_src
     RUN_OUTPUT_STDOUT_VARIABLE _lapack_version
-    LINK_LIBRARIES ${LAPACK_LIBRARY} ${_lapack_link_extra}
+    LINK_LIBRARIES ${_lapack_version_libs}
   )
+  unset(_lapack_version_libs)
   if(_lapack_version_run EQUAL 0 AND _lapack_version_build)
     string(STRIP "${_lapack_version}" _lapack_version)
     message(CHECK_PASS "${_lapack_version}")
