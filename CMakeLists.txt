@@ -77,6 +77,8 @@ if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.3)
   # https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/
   # the MUMPS code is CECILL-C, but the CMake script is MIT
   set(_mumps_spdx_license SPDX_LICENSE "MIT AND CECILL-C")
+  set(_mumps_cecill SPDX_LICENSE "CECILL-C")
+  set(_mumps_mit SPDX_LICENSE "MIT")
 endif()
 
 project(MUMPS
@@ -108,10 +110,10 @@ if(CMAKE_Fortran_COMPILER_ID STREQUAL "LLVMFlang")
     message(STATUS "Implementing dummy OpenMP to workaround MUMPS source files that use omp_lib but don't guard it with !$ sentinel")
     # OBJECT builds omp_lib.mod, but INTERFACE does not.
     add_library(mumps_dummy_openmp OBJECT src/dummy_openmp.f90)
-    set_property(TARGET mumps_dummy_openmp PROPERTY Fortran_MODULE_DIRECTORY ${MUMPS_Fortran_MODULE_DIRECTORY})
-    if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
-      set_property(TARGET mumps_dummy_openmp PROPERTY SPDX_LICENSE "MIT")
-    endif()
+    set_target_properties(mumps_dummy_openmp PROPERTIES
+      Fortran_MODULE_DIRECTORY ${MUMPS_Fortran_MODULE_DIRECTORY}
+      ${_mumps_mit}
+    )
     target_include_directories(mumps_dummy_openmp INTERFACE ${MUMPS_Fortran_MODULE_DIRECTORY})
   endif()
 endif()

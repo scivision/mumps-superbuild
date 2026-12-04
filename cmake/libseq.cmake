@@ -37,7 +37,7 @@ ARCHIVE_OUTPUT_DIRECTORY ${MUMPS_BINARY_DIR}/lib
 )
 
 if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
-  set_target_properties(mpiseq mpiseq_c mpiseq_fortran PROPERTIES SPDX_LICENSE "CECILL-C")
+  set_target_properties(mpiseq mpiseq_c mpiseq_fortran PROPERTIES ${_mumps_cecill})
 endif()
 
 install(TARGETS mpiseq mpiseq_c mpiseq_fortran EXPORT ${PROJECT_NAME}-targets)

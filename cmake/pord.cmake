@@ -1,3 +1,7 @@
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.3)
+  set(_pord_spdx_license SPDX_LICENSE "LicenseRef-Public-Domain")
+endif()
+
 mumps_get_src(pord_sources pord base)
 
 add_library(pord ${pord_sources})
@@ -13,12 +17,9 @@ target_compile_options(pord PRIVATE ${mumps_cflags})
 
 set_target_properties(pord PROPERTIES
 EXPORT_NAME PORD
-LIBRARY_OUTPUT_DIRECTORY ${MUMPS_BINARY_DIR}/lib
-ARCHIVE_OUTPUT_DIRECTORY ${MUMPS_BINARY_DIR}/lib
+LIBRARY_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib
+ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib
+${_pord_spdx_license}
 )
-
-if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
-  set_target_properties(pord PROPERTIES SPDX_LICENSE "LicenseRef-Public-Domain")
-endif()
 
 install(TARGETS pord EXPORT ${PROJECT_NAME}-targets)
