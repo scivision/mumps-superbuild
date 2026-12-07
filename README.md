@@ -5,7 +5,7 @@
 [![ci_build](https://github.com/scivision/mumps-superbuild/actions/workflows/ci_build.yml/badge.svg)](https://github.com/scivision/mumps-superbuild/actions/workflows/ci_build.yml)
 [![oneapi-linux](https://github.com/scivision/mumps-superbuild/actions/workflows/oneapi-linux.yml/badge.svg)](https://github.com/scivision/mumps-superbuild/actions/workflows/oneapi-linux.yml)
 
-MUMPS is a CeCILL-C licensed Fortran library by the
+MUMPS is a [CeCILL-C licensed](https://mumps-solver.org/index.php?page=dwnld) Fortran library by the
 MUMPS Technologies team co-founded by Jean-Yves L'Excellent from Graal / ROMA.
 MUMPS has optional C interfaces for MPI and/or OpenMP parallel
 (or serial `cmake --workflow nompi`) solving of sparse linear systems of equations.
